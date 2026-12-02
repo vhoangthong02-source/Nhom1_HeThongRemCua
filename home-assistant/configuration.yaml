@@ -1,0 +1,7 @@
+default_config:
+
+homeassistant:
+  country: VN
+  time_zone: Asia/Ho_Chi_Minh
+  packages:
+    bedroom_curtain: !include mqtt-cover.yaml

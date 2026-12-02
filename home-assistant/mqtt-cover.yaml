@@ -1,0 +1,36 @@
+# The demo container loads this file as a package. For another Home Assistant
+# installation, add it as a package or merge the mqtt section into its config.
+mqtt:
+  - cover:
+      name: "Rèm phòng ngủ"
+      default_entity_id: "cover.rem_phong_ngu"
+      unique_id: "bedroom_curtain"
+      device_class: curtain
+      command_topic: "iot-curtain-demo-5a82bdcf/bedroom/voice"
+      payload_open: '{"target":"open"}'
+      payload_close: '{"target":"close"}'
+      payload_stop: '{"target":"stop"}'
+      state_topic: "iot-curtain-demo-5a82bdcf/bedroom/telemetry"
+      state_open: "open"
+      state_opening: "opening"
+      state_closed: "closed"
+      state_closing: "closing"
+      value_template: >-
+        {% if value_json.moving | bool %}
+          {{ 'opening' if value_json.target_position_pct | int > value_json.position_pct | int else 'closing' }}
+        {% else %}
+          {{ 'open' if value_json.position_pct | int > 0 else 'closed' }}
+        {% endif %}
+      position_topic: "iot-curtain-demo-5a82bdcf/bedroom/telemetry"
+      position_template: "{{ value_json.position_pct | int }}"
+      set_position_topic: "iot-curtain-demo-5a82bdcf/bedroom/voice"
+      set_position_template: >-
+        {"position_pct": {{ position | int }}}
+      availability_topic: "iot-curtain-demo-5a82bdcf/bedroom/availability"
+      availability_template: "{{ 'online' if value_json.online | bool else 'offline' }}"
+      payload_available: "online"
+      payload_not_available: "offline"
+      availability_mode: latest
+      qos: 1
+      optimistic: false
+      retain: false

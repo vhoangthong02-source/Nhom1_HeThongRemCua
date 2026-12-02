@@ -1,0 +1,796 @@
+[
+    {
+        "id": "1000000000000001",
+        "type": "tab",
+        "label": "Rèm phòng ngủ",
+        "disabled": false,
+        "info": "MQTT telemetry, lịch sáng, ngưỡng ánh sáng và dashboard."
+    },
+    {
+        "id": "3000000000000002",
+        "type": "tls-config",
+        "name": "EMQX public broker CA",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "ca": "../include/emqx-public-ca.pem",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "broker.emqx.io",
+        "verifyservercert": true,
+        "alpnprotocol": ""
+    },
+    {
+        "id": "9000000000000001",
+        "type": "ui-base",
+        "name": "Rèm thông minh",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-control",
+            "ui-template"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": "3",
+        "showDisconnectNotification": true,
+        "allowInstall": true
+    },
+    {
+        "id": "9000000000000002",
+        "type": "ui-theme",
+        "name": "Theme rèm",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#137c8b",
+            "bgPage": "#f3f6f8",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d7e0e4"
+        },
+        "sizes": {
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "8px",
+            "widgetGap": "12px",
+            "density": "comfortable"
+        }
+    },
+    {
+        "id": "9000000000000003",
+        "type": "ui-page",
+        "name": "Rèm phòng ngủ",
+        "ui": "9000000000000001",
+        "path": "/curtain",
+        "icon": "blinds",
+        "layout": "grid",
+        "theme": "9000000000000002",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "9000000000000004",
+        "type": "ui-group",
+        "name": "Trạng thái và cài đặt",
+        "page": "9000000000000003",
+        "width": 12,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "3000000000000001",
+        "type": "mqtt-broker",
+        "name": "EMQX public demo broker",
+        "broker": "broker.emqx.io",
+        "port": "8883",
+        "tls": "3000000000000002",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": "4",
+        "keepalive": "45",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "iot-curtain-demo-5a82bdcf/bedroom/node-red/availability",
+        "birthQos": "1",
+        "birthPayload": "{\"online\":true}",
+        "birthMsg": {},
+        "closeTopic": "iot-curtain-demo-5a82bdcf/bedroom/node-red/availability",
+        "closeQos": "1",
+        "closePayload": "{\"online\":false}",
+        "closeMsg": {},
+        "willTopic": "iot-curtain-demo-5a82bdcf/bedroom/node-red/availability",
+        "willQos": "1",
+        "willPayload": "{\"online\":false}",
+        "willMsg": {}
+    },
+    {
+        "id": "4000000000000001",
+        "type": "mqtt in",
+        "z": "1000000000000001",
+        "name": "Nhận telemetry",
+        "topic": "iot-curtain-demo-5a82bdcf/bedroom/telemetry",
+        "qos": "1",
+        "datatype": "auto",
+        "broker": "3000000000000001",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 140,
+        "wires": [
+            [
+                "2000000000000001",
+                "4000000000000008",
+                "4000000000000010"
+            ]
+        ]
+    },
+    {
+        "id": "4000000000000011",
+        "type": "mqtt in",
+        "z": "1000000000000001",
+        "name": "Kết nối ESP32",
+        "topic": "iot-curtain-demo-5a82bdcf/bedroom/availability",
+        "qos": "1",
+        "datatype": "auto",
+        "broker": "3000000000000001",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 80,
+        "wires": [
+            [
+                "4000000000000010"
+            ]
+        ]
+    },
+    {
+        "id": "4000000000000010",
+        "type": "apple-curtain",
+        "z": "1000000000000001",
+        "name": "Apple Home / Siri",
+        "x": 440,
+        "y": 80,
+        "wires": [
+            [
+                "2000000000000002"
+            ]
+        ]
+    },
+    {
+        "id": "4000000000000008",
+        "type": "blynk-curtain",
+        "z": "1000000000000001",
+        "name": "Blynk Cloud V0–V4",
+        "x": 430,
+        "y": 20,
+        "wires": [
+            [
+                "2000000000000003"
+            ]
+        ]
+    },
+    {
+        "id": "4000000000000002",
+        "type": "inject",
+        "z": "1000000000000001",
+        "name": "Kiểm tra lịch mỗi 10 giây",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "curtain.tick",
+        "x": 180,
+        "y": 200,
+        "wires": [
+            [
+                "2000000000000001"
+            ]
+        ]
+    },
+    {
+        "id": "2000000000000001",
+        "type": "function",
+        "z": "1000000000000001",
+        "name": "Quy tắc nắng và lịch sáng",
+        "func": "const outputs = [null, null, null, null, null, null];\nconst commandTopic = \"iot-curtain-demo-5a82bdcf/bedroom/command\";\nlet threshold = Number(flow.get(\"luxThreshold\"));\nif (!Number.isFinite(threshold)) threshold = 10000;\nlet wakeTime = flow.get(\"wakeTime\") || \"07:00\";\nlet telemetry = flow.get(\"curtainTelemetry\") || {};\nlet target = flow.get(\"curtainTarget\") || \"close\";\n\nfunction setTarget(next, source) {\n    if (next !== \"open\" && next !== \"close\") return null;\n    if (target === next) return null;\n    target = next;\n    flow.set(\"curtainTarget\", next);\n    return {\n        topic: commandTopic,\n        qos: 1,\n        retain: false,\n        payload: JSON.stringify({ target: next, source: source })\n    };\n}\n\nfunction displayValues() {\n    const lux = Number(telemetry.lux);\n    outputs[1] = { payload: Number.isFinite(lux) ? Math.round(lux).toString() : \"--\" };\n    const temp = telemetry.temperature_c;\n    outputs[2] = { payload: temp !== null && Number.isFinite(Number(temp)) ? Number(temp).toFixed(1) : \"--\" };\n    const position = Number(telemetry.position_pct);\n    outputs[3] = { payload: Number.isFinite(position) ? Math.round(position) + \"%\" : \"--\" };\n    outputs[4] = { payload: telemetry.mode === \"manual\" ? \"Thủ công\" : \"Tự động\" };\n    outputs[5] = { payload: \"Ngưỡng đóng: \" + threshold + \" lux | Mở lúc: \" + wakeTime };\n}\n\nif (msg.topic === \"iot-curtain-demo-5a82bdcf/bedroom/telemetry\") {\n    let data = msg.payload;\n    try {\n        if (Buffer.isBuffer(data)) data = data.toString();\n        if (typeof data === \"string\") data = JSON.parse(data);\n    } catch (error) {\n        node.warn(\"Telemetry JSON không hợp lệ: \" + error.message);\n        return outputs;\n    }\n    if (!data || typeof data !== \"object\" || !Number.isFinite(Number(data.lux))) {\n        return outputs;\n    }\n\n    telemetry = data;\n    telemetry.lux = Number(data.lux);\n    telemetry.mode = data.mode === \"manual\" ? \"manual\" : \"auto\";\n    flow.set(\"curtainTelemetry\", telemetry);\n\n    const position = Number(data.position_pct);\n    const reportedTarget = data.target === \"open\" || data.target === \"close\" ? data.target : null;\n    if (reportedTarget) {\n        target = reportedTarget;\n        flow.set(\"curtainTarget\", target);\n    } else if (Number.isFinite(position) && data.moving !== true) {\n        target = position >= 50 ? \"open\" : \"close\";\n        flow.set(\"curtainTarget\", target);\n    }\n\n    if (telemetry.mode === \"auto\" && telemetry.lux >= threshold) {\n        outputs[0] = setTarget(\"close\", \"sunlight\");\n    }\n    displayValues();\n    return outputs;\n}\n\nif (msg.topic === \"demoReset\") {\n    flow.set(\"lastMorningDate\", null);\n    outputs[5] = { payload: \"Đã đặt lại lịch demo.\" };\n    return outputs;\n}\n\nif (msg.topic === \"luxThreshold\") {\n    const nextThreshold = Number(msg.payload);\n    if (Number.isFinite(nextThreshold) && nextThreshold >= 1000 && nextThreshold <= 100000) {\n        threshold = Math.round(nextThreshold);\n        flow.set(\"luxThreshold\", threshold);\n        outputs[5] = { payload: \"Đã đặt ngưỡng đóng: \" + threshold + \" lux | Mở lúc: \" + wakeTime };\n    }\n    return outputs;\n}\n\nif (msg.topic === \"wakeTime\") {\n    const nextWakeTime = String(msg.payload || \"\").trim();\n    if (/^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(nextWakeTime)) {\n        wakeTime = nextWakeTime;\n        flow.set(\"wakeTime\", wakeTime);\n        outputs[5] = { payload: \"Ngưỡng đóng: \" + threshold + \" lux | Đã đặt lịch mở: \" + wakeTime };\n    } else {\n        outputs[5] = { payload: \"Giờ không hợp lệ. Nhập theo dạng HH:MM, ví dụ 07:00.\" };\n    }\n    return outputs;\n}\n\nif (msg.topic === \"curtain.tick\") {\n    if (!Number.isFinite(Number(telemetry.lux))) return outputs;\n    if (telemetry.mode === \"manual\") return outputs;\n\n    const parts = new Intl.DateTimeFormat(\"en-CA\", {\n        timeZone: \"Asia/Ho_Chi_Minh\",\n        year: \"numeric\",\n        month: \"2-digit\",\n        day: \"2-digit\",\n        hour: \"2-digit\",\n        minute: \"2-digit\",\n        hourCycle: \"h23\"\n    }).formatToParts(new Date());\n    const part = function (name) {\n        const found = parts.find(function (item) { return item.type === name; });\n        return found ? found.value : \"\";\n    };\n    const dateKey = part(\"year\") + \"-\" + part(\"month\") + \"-\" + part(\"day\");\n    const currentMinute = Number(part(\"hour\")) * 60 + Number(part(\"minute\"));\n    const wakeParts = wakeTime.split(\":\").map(Number);\n    const wakeMinute = wakeParts[0] * 60 + wakeParts[1];\n\n    if (currentMinute >= wakeMinute && flow.get(\"lastMorningDate\") !== dateKey) {\n        flow.set(\"lastMorningDate\", dateKey);\n        outputs[0] = telemetry.lux >= threshold\n            ? setTarget(\"close\", \"sunlight\")\n            : setTarget(\"open\", \"schedule\");\n    }\n    displayValues();\n}\nreturn outputs;",
+        "outputs": 6,
+        "noerr": 0,
+        "initialize": "if (flow.get('luxThreshold') === undefined) flow.set('luxThreshold', 10000);\nif (flow.get('wakeTime') === undefined) flow.set('wakeTime', '07:00');",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 180,
+        "wires": [
+            [
+                "4000000000000003"
+            ],
+            [
+                "5000000000000001"
+            ],
+            [
+                "5000000000000002"
+            ],
+            [
+                "5000000000000003"
+            ],
+            [
+                "5000000000000004"
+            ],
+            [
+                "5000000000000005"
+            ]
+        ]
+    },
+    {
+        "id": "4000000000000003",
+        "type": "mqtt out",
+        "z": "1000000000000001",
+        "name": "Gửi lệnh cho ESP32",
+        "topic": "iot-curtain-demo-5a82bdcf/bedroom/command",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "3000000000000001",
+        "x": 770,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "4000000000000004",
+        "type": "ui-slider",
+        "z": "1000000000000001",
+        "group": "9000000000000004",
+        "name": "Ngưỡng sáng",
+        "label": "Ngưỡng đóng rèm (lux)",
+        "tooltip": "Đóng rèm khi ánh sáng bằng hoặc vượt ngưỡng.",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "outs": "end",
+        "topic": "luxThreshold",
+        "topicType": "str",
+        "thumbLabel": "always",
+        "showTicks": "always",
+        "min": 1000,
+        "max": 100000,
+        "step": 1000,
+        "className": "",
+        "color": "#137c8b",
+        "x": 180,
+        "y": 300,
+        "wires": [
+            [
+                "2000000000000001"
+            ]
+        ]
+    },
+    {
+        "id": "4000000000000006",
+        "type": "ui-text-input",
+        "z": "1000000000000001",
+        "group": "9000000000000004",
+        "name": "Lịch mở",
+        "label": "Giờ mở (HH:MM)",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "topic": "wakeTime",
+        "topicType": "str",
+        "mode": "text",
+        "tooltip": "Giờ địa phương Việt Nam, định dạng 24 giờ.",
+        "delay": "300",
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "icon": "",
+        "x": 180,
+        "y": 360,
+        "wires": [
+            [
+                "2000000000000001"
+            ]
+        ]
+    },
+    {
+        "id": "4000000000000009",
+        "type": "inject",
+        "z": "1000000000000001",
+        "name": "Khôi phục thiết lập dashboard",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "restoreSettings",
+        "x": 180,
+        "y": 540,
+        "wires": [
+            [
+                "4000000000000005"
+            ]
+        ]
+    },
+    {
+        "id": "4000000000000005",
+        "type": "function",
+        "z": "1000000000000001",
+        "name": "Hiển thị thiết lập đã lưu",
+        "func": "const threshold = flow.get(\"luxThreshold\") ?? 10000;\nconst wakeTime = flow.get(\"wakeTime\") || \"07:00\";\nreturn [{ payload: threshold }, { payload: wakeTime }];",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 540,
+        "wires": [
+            [
+                "4000000000000004"
+            ],
+            [
+                "4000000000000006"
+            ]
+        ]
+    },
+    {
+        "id": "5000000000000001",
+        "type": "ui-text",
+        "z": "1000000000000001",
+        "group": "9000000000000004",
+        "order": 3,
+        "width": 3,
+        "height": 1,
+        "name": "Độ sáng",
+        "label": "Ánh sáng",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": "16",
+        "color": "#717171",
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 760,
+        "y": 250,
+        "wires": []
+    },
+    {
+        "id": "5000000000000002",
+        "type": "ui-text",
+        "z": "1000000000000001",
+        "group": "9000000000000004",
+        "order": 4,
+        "width": 3,
+        "height": 1,
+        "name": "Nhiệt độ",
+        "label": "Nhiệt độ (°C)",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": "16",
+        "color": "#717171",
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 760,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "5000000000000003",
+        "type": "ui-text",
+        "z": "1000000000000001",
+        "group": "9000000000000004",
+        "order": 5,
+        "width": 3,
+        "height": 1,
+        "name": "Vị trí rèm",
+        "label": "Vị trí",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": "16",
+        "color": "#717171",
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 760,
+        "y": 350,
+        "wires": []
+    },
+    {
+        "id": "5000000000000004",
+        "type": "ui-text",
+        "z": "1000000000000001",
+        "group": "9000000000000004",
+        "order": 6,
+        "width": 3,
+        "height": 1,
+        "name": "Chế độ",
+        "label": "Chế độ",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": "16",
+        "color": "#717171",
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 760,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "5000000000000005",
+        "type": "ui-text",
+        "z": "1000000000000001",
+        "group": "9000000000000004",
+        "order": 7,
+        "width": 6,
+        "height": 1,
+        "name": "Cấu hình",
+        "label": "Thiết lập",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": "14",
+        "color": "#717171",
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 760,
+        "y": 450,
+        "wires": []
+    },
+    {
+        "id": "4000000000000007",
+        "type": "mqtt in",
+        "z": "1000000000000001",
+        "name": "Nhận lệnh giọng nói",
+        "topic": "iot-curtain-demo-5a82bdcf/bedroom/voice",
+        "qos": "1",
+        "datatype": "auto",
+        "broker": "3000000000000001",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 510,
+        "wires": [
+            [
+                "2000000000000002"
+            ]
+        ]
+    },
+    {
+        "id": "2000000000000002",
+        "type": "function",
+        "z": "1000000000000001",
+        "name": "Chuẩn hóa lệnh giọng nói",
+        "func": "let data = msg.payload;\ntry {\n    if (Buffer.isBuffer(data)) data = data.toString();\n    if (typeof data === \"string\") data = JSON.parse(data);\n} catch (error) {\n    node.warn(\"Lệnh giọng nói không hợp lệ: \" + error.message);\n    return null;\n}\nif (!data || typeof data !== \"object\") return null;\nconst command = { source: \"voice\", mode: \"manual\" };\nif (data.target === \"open\" || data.target === \"close\" || data.target === \"stop\") {\n    command.target = data.target;\n} else if (Number.isInteger(Number(data.position_pct)) && Number(data.position_pct) >= 0 && Number(data.position_pct) <= 100) {\n    command.position_pct = Number(data.position_pct);\n} else {\n    node.warn(\"Bỏ qua lệnh giọng nói không hỗ trợ.\");\n    return null;\n}\nmsg.topic = \"iot-curtain-demo-5a82bdcf/bedroom/command\";\nmsg.qos = 1;\nmsg.retain = false;\nmsg.payload = JSON.stringify(command);\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 510,
+        "wires": [
+            [
+                "4000000000000003"
+            ]
+        ]
+    },
+    {
+        "id": "2000000000000003",
+        "type": "function",
+        "z": "1000000000000001",
+        "name": "Chuẩn hóa nút điều khiển demo",
+        "func": "const data = msg.payload;\nif (!data || typeof data !== 'object' || Array.isArray(data)) return null;\nconst command = { source: 'app' };\nif (data.mode === 'auto' || data.mode === 'manual') command.mode = data.mode;\nif (data.target === 'open' || data.target === 'close' || data.target === 'stop') command.target = data.target;\nif (Number.isInteger(Number(data.position_pct)) && Number(data.position_pct) >= 0 && Number(data.position_pct) <= 100) command.position_pct = Number(data.position_pct);\nif (Object.keys(command).length === 1) return null;\nmsg.topic = 'iot-curtain-demo-5a82bdcf/bedroom/command';\nmsg.qos = 1;\nmsg.retain = false;\nmsg.payload = JSON.stringify(command);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 440,
+        "wires": [
+            [
+                "4000000000000003"
+            ]
+        ]
+    },
+    {
+        "id": "6000000000000001",
+        "type": "ui-button",
+        "z": "1000000000000001",
+        "group": "9000000000000004",
+        "name": "Bật lại tự động",
+        "label": "Auto",
+        "order": 6,
+        "width": 3,
+        "height": 1,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "{\"mode\":\"auto\"}",
+        "payloadType": "json",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 280,
+        "y": 680,
+        "wires": [
+            [
+                "2000000000000003"
+            ]
+        ]
+    },
+    {
+        "id": "6000000000000002",
+        "type": "ui-button",
+        "z": "1000000000000001",
+        "group": "9000000000000004",
+        "name": "Mở rèm thủ công",
+        "label": "Mở (thủ công)",
+        "order": 7,
+        "width": 3,
+        "height": 1,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "{\"mode\":\"manual\",\"target\":\"open\"}",
+        "payloadType": "json",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 280,
+        "y": 720,
+        "wires": [
+            [
+                "2000000000000003"
+            ]
+        ]
+    },
+    {
+        "id": "6000000000000003",
+        "type": "ui-button",
+        "z": "1000000000000001",
+        "group": "9000000000000004",
+        "name": "Đóng rèm thủ công",
+        "label": "Đóng (thủ công)",
+        "order": 8,
+        "width": 3,
+        "height": 1,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "{\"mode\":\"manual\",\"target\":\"close\"}",
+        "payloadType": "json",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 280,
+        "y": 760,
+        "wires": [
+            [
+                "2000000000000003"
+            ]
+        ]
+    },
+    {
+        "id": "6000000000000004",
+        "type": "ui-button",
+        "z": "1000000000000001",
+        "group": "9000000000000004",
+        "name": "Giả lập Google Assistant mở rèm",
+        "label": "Giả lập giọng nói: Mở",
+        "order": 9,
+        "width": 3,
+        "height": 1,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "{\"target\":\"open\"}",
+        "payloadType": "json",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 280,
+        "y": 800,
+        "wires": [
+            [
+                "2000000000000002"
+            ]
+        ]
+    },
+    {
+        "id": "6000000000000005",
+        "type": "ui-button",
+        "z": "1000000000000001",
+        "group": "9000000000000004",
+        "name": "Giả lập Google Assistant đóng rèm",
+        "label": "Giả lập giọng nói: Đóng",
+        "order": 10,
+        "width": 3,
+        "height": 1,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "{\"target\":\"close\"}",
+        "payloadType": "json",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 280,
+        "y": 840,
+        "wires": [
+            [
+                "2000000000000002"
+            ]
+        ]
+    },
+    {
+        "id": "6000000000000006",
+        "type": "ui-button",
+        "z": "1000000000000001",
+        "group": "9000000000000004",
+        "name": "Đặt lại lịch demo",
+        "label": "Reset lịch demo",
+        "order": 11,
+        "width": 3,
+        "height": 1,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "reset",
+        "payloadType": "str",
+        "topic": "demoReset",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 280,
+        "y": 880,
+        "wires": [
+            [
+                "2000000000000001"
+            ]
+        ]
+    }
+]

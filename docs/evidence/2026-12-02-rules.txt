@@ -1,0 +1,20 @@
+﻿
+> iot-smart-curtain-node-red@1.0.0 test
+> node --test test-rules.js
+
+✔ T1/T13: opens at the saved time, runs once, reset permits another run (21.9989ms)
+✔ T2/T3: closes at the threshold and stays closed after light drops (1.4084ms)
+✔ T4: the next calendar day is eligible for a fresh scheduled opening (1.8147ms)
+✔ T5: temperature updates the display without moving the curtain (0.9753ms)
+✔ T7: Manual suppresses both sunlight and the morning schedule (0.8372ms)
+✔ T9: an already closed target does not issue another close command (0.7995ms)
+✔ T10: invalid hours retain the last valid schedule (1.0811ms)
+✔ sunlight still prevents opening at the scheduled time (1.1716ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.5351
